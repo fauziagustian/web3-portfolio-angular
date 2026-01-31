@@ -1,0 +1,25 @@
+<header class="header">
+  <div class="container header-content">
+    <div class="logo">
+      <a href="/">Web3Landing</a>
+    </div>
+    <nav class="nav">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#footer">Community</a></li>
+      </ul>
+    </nav>
+    <div class="cta">
+      @if (walletService.walletAddress()) {
+        <button class="btn-primary" (click)="disconnect()">
+          {{ truncatedAddress }}
+        </button>
+      } @else {
+        <button class="btn-primary" (click)="connect()">
+          Connect Wallet
+        </button>
+      }
+    </div>
+  </div>
+</header>

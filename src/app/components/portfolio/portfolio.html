@@ -1,0 +1,37 @@
+<section class="portfolio">
+  <div class="container">
+    <h2 class="section-title">My Portfolio</h2>
+    
+    <div class="portfolio-grid">
+      <!-- SOL Balance Card -->
+      <div class="balance-card sol-card">
+        <div class="token-header">
+          <div class="token-icon sol-icon">SOL</div>
+          <h3>Solana</h3>
+        </div>
+        <div class="token-amount">
+          {{ walletService.solBalance() | number:'1.2-4' }} SOL
+        </div>
+      </div>
+
+      <!-- SPL Tokens -->
+      @for (token of walletService.tokenBalances(); track token.mint) {
+        <div class="balance-card">
+          <div class="token-header">
+            <div class="token-icon">TOKEN</div>
+            <h3 title="{{ token.mint }}">{{ token.mint.slice(0, 4) }}...{{ token.mint.slice(-4) }}</h3>
+          </div>
+          <div class="token-amount">
+            {{ token.amount | number }}
+          </div>
+        </div>
+      }
+      
+      @if (walletService.tokenBalances().length === 0) {
+        <div class="no-tokens">
+          <p>No SPL tokens found.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

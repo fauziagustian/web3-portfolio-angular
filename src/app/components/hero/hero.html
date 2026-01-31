@@ -1,0 +1,19 @@
+<section id="hero" class="hero">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Step into the Future of Web3</h1>
+      <p>Experience the power of decentralized applications. Connect your Phantom wallet and explore the blockchain universe.</p>
+      <div class="hero-buttons">
+        @if (!walletService.walletAddress()) {
+          <button class="btn-primary" (click)="connect()">Connect Wallet</button>
+        } @else {
+          <button class="btn-primary">Dashboard</button>
+        }
+        <button class="btn-secondary">Explore NFTs</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://placehold.co/600x400/3f51b5/ffffff?text=Web3+Universe" alt="Web3 Hero Image">
+    </div>
+  </div>
+</section>

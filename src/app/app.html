@@ -1,0 +1,10 @@
+<app-header></app-header>
+<main>
+  <app-hero></app-hero>
+  @if (walletService.walletAddress()) {
+    <app-portfolio></app-portfolio>
+  } @else {
+    <app-features></app-features>
+  }
+</main>
+<app-footer></app-footer>

@@ -1,0 +1,84 @@
+.portfolio {
+  padding: 60px 0;
+  background-color: var(--bg-color);
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--text-color);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .balance-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid rgba(0,0,0,0.05);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+
+    &.sol-card {
+      background: linear-gradient(135deg, #232526 0%, #414345 100%);
+      color: white;
+
+      h3, .token-amount {
+        color: white;
+      }
+    }
+  }
+
+  .token-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 0;
+      color: var(--text-color);
+    }
+  }
+
+  .token-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #555;
+
+    &.sol-icon {
+      background: linear-gradient(135deg, #9945FF 0%, #14F195 100%);
+      color: white;
+    }
+  }
+
+  .token-amount {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+  }
+
+  .no-tokens {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #888;
+    padding: 20px;
+  }
+}
